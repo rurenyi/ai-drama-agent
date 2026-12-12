@@ -1,0 +1,438 @@
+{
+  "283": {
+    "inputs": {
+      "value": true
+    },
+    "class_type": "PrimitiveBoolean",
+    "_meta": {
+      "title": "开启提示词增强/Enable PE?",
+      "cnr_id": "comfy-core",
+      "ver": "0.46.1"
+    }
+  },
+  "285": {
+    "inputs": {
+      "seed": 1
+    },
+    "class_type": "easy seed",
+    "_meta": {
+      "title": "随机种",
+      "cnr_id": "comfyui-easy-use",
+      "ver": "1.4.2"
+    }
+  },
+  "288": {
+    "inputs": {
+      "filename_prefix": "minimax_h3_360_image",
+      "images": [
+        "287:276",
+        0
+      ]
+    },
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "保存图像",
+      "cnr_id": "comfy-core",
+      "ver": "0.46.1"
+    }
+  },
+  "354": {
+    "inputs": {
+      "text": "360°全景图"
+    },
+    "class_type": "TimeTextLabel",
+    "_meta": {
+      "title": "Time・文字标签",
+      "cnr_id": "time-image",
+      "ver": "4c1af8961c03514a3d0969ab7ddd730798f1c9aa"
+    }
+  },
+  "451": {
+    "inputs": {
+      "image": "1.png"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "加载参考图像1",
+      "cnr_id": "comfy-core",
+      "ver": "0.47.2"
+    }
+  },
+  "452": {
+    "inputs": {
+      "image": "1.png"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "加载参考图像2",
+      "cnr_id": "comfy-core",
+      "ver": "0.47.2"
+    }
+  },
+  "453": {
+    "inputs": {
+      "image": "1.png"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "加载参考图像4",
+      "cnr_id": "comfy-core",
+      "ver": "0.47.2"
+    }
+  },
+  "454": {
+    "inputs": {
+      "image": "1.png"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "加载参考图像3",
+      "cnr_id": "comfy-core",
+      "ver": "0.47.2"
+    }
+  },
+  "287:259": {
+    "inputs": {
+      "lora_name": "KOOK-Minimax-H3-image-尘星 .safetensors",
+      "strength_model": 0.8,
+      "model": [
+        "287:260",
+        0
+      ]
+    },
+    "class_type": "LoraLoaderModelOnly",
+    "_meta": {
+      "title": "LoRA加载器（仅模型）",
+      "cnr_id": "comfy-core",
+      "ver": "0.45.2"
+    }
+  },
+  "287:260": {
+    "inputs": {
+      "unet_name": "minimax_h3_hybrid_fl2va_ref2va_b20-49-int8.safetensors",
+      "weight_dtype": "default"
+    },
+    "class_type": "UNETLoader",
+    "_meta": {
+      "title": "UNet加载器",
+      "cnr_id": "comfy-core",
+      "ver": "0.46.1"
+    }
+  },
+  "287:261": {
+    "inputs": {
+      "clip_name": "qwen3vl_32b_minimax_h3_int8_convrot.safetensors",
+      "type": "minimax",
+      "device": "default"
+    },
+    "class_type": "CLIPLoader",
+    "_meta": {
+      "title": "加载CLIP",
+      "cnr_id": "comfy-core",
+      "ver": "0.46.1"
+    }
+  },
+  "287:262": {
+    "inputs": {
+      "vae_name": "minimax_h3_image_vae_fp16.safetensors"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "加载VAE",
+      "cnr_id": "comfy-core",
+      "ver": "0.46.1"
+    }
+  },
+  "287:263": {
+    "inputs": {
+      "clip_name": "qwen3.5_9b_w4a8_gptq.safetensors",
+      "type": "minimax",
+      "device": "default"
+    },
+    "class_type": "CLIPLoader",
+    "_meta": {
+      "title": "加载CLIP",
+      "cnr_id": "comfy-core",
+      "ver": "0.46.1"
+    }
+  },
+  "287:264": {
+    "inputs": {
+      "value": "Reason in the thinking section first. The visible final content must be exactly one JSON object with exactly two keys: expanded_caption and aspect_ratio. Every ASCII double quotation mark used as caption content inside expanded_caption must be serialized as the JSON escape sequence \\\". Do not output text outside that object."
+    },
+    "class_type": "PrimitiveStringMultiline",
+    "_meta": {
+      "title": "Text (system_prompt)",
+      "cnr_id": "comfy-core",
+      "ver": "0.46.1"
+    }
+  },
+  "287:265": {
+    "inputs": {
+      "conditioning": [
+        "287:280",
+        0
+      ]
+    },
+    "class_type": "ConditioningZeroOut",
+    "_meta": {
+      "title": "条件零化",
+      "cnr_id": "comfy-core",
+      "ver": "0.46.1"
+    }
+  },
+  "287:268": {
+    "inputs": {
+      "prompt": [
+        "287:270",
+        0
+      ],
+      "max_length": 8196,
+      "sampling_mode": "on",
+      "sampling_mode.temperature": 1,
+      "sampling_mode.top_k": 20,
+      "sampling_mode.top_p": 0.95,
+      "sampling_mode.min_p": 0,
+      "sampling_mode.repetition_penalty": 1,
+      "sampling_mode.presence_penalty": 0,
+      "sampling_mode.seed": 0,
+      "thinking": true,
+      "use_default_template": true,
+      "mtp": "auto",
+      "clip": [
+        "287:263",
+        0
+      ],
+      "images.image1": [
+        "451",
+        0
+      ],
+      "images.image2": [
+        "452",
+        0
+      ],
+      "images.image3": [
+        "454",
+        0
+      ],
+      "system_prompt": [
+        "287:264",
+        0
+      ],
+      "images.image4": [
+        "453",
+        0
+      ]
+    },
+    "class_type": "TextGenerateV2",
+    "_meta": {
+      "title": "生成文本",
+      "cnr_id": "comfy-core",
+      "ver": "0.46.2"
+    }
+  },
+  "287:270": {
+    "inputs": {
+      "string": [
+        "287:290",
+        0
+      ],
+      "find": "{input text}",
+      "replace": ""
+    },
+    "class_type": "StringReplace",
+    "_meta": {
+      "title": "替换",
+      "cnr_id": "comfy-core",
+      "ver": "0.46.1"
+    }
+  },
+  "287:271": {
+    "inputs": {
+      "seed": [
+        "285",
+        0
+      ],
+      "steps": 6,
+      "cfg": 1,
+      "sampler_name": "lcm",
+      "scheduler": "sgm_uniform",
+      "denoise": 1,
+      "model": [
+        "287:259",
+        0
+      ],
+      "positive": [
+        "287:280",
+        0
+      ],
+      "negative": [
+        "287:265",
+        0
+      ],
+      "latent_image": [
+        "287:280",
+        1
+      ]
+    },
+    "class_type": "KSampler",
+    "_meta": {
+      "title": "K采样器",
+      "cnr_id": "comfy-core",
+      "ver": "0.46.1"
+    }
+  },
+  "287:272": {
+    "inputs": {
+      "source": [
+        "287:278",
+        0
+      ]
+    },
+    "class_type": "PreviewAny",
+    "_meta": {
+      "title": "预览任意",
+      "cnr_id": "comfy-core",
+      "ver": "0.46.1"
+    }
+  },
+  "287:273": {
+    "inputs": {
+      "string_a": [
+        "287:275",
+        0
+      ],
+      "string_b": "",
+      "mode": "Equal",
+      "case_sensitive": true
+    },
+    "class_type": "StringCompare",
+    "_meta": {
+      "title": "Rewrite failed?",
+      "cnr_id": "comfy-core",
+      "ver": "0.42.4"
+    }
+  },
+  "287:274": {
+    "inputs": {
+      "switch": [
+        "287:273",
+        0
+      ],
+      "on_false": [
+        "287:275",
+        0
+      ],
+      "on_true": ""
+    },
+    "class_type": "ComfySwitchNode",
+    "_meta": {
+      "title": "Fall back to the original prompt",
+      "cnr_id": "comfy-core",
+      "ver": "0.42.4"
+    }
+  },
+  "287:275": {
+    "inputs": {
+      "json_string": [
+        "287:268",
+        0
+      ],
+      "key": "expanded_caption"
+    },
+    "class_type": "JsonExtractString",
+    "_meta": {
+      "title": "从JSON提取字符串",
+      "cnr_id": "comfy-core",
+      "ver": "0.46.1"
+    }
+  },
+  "287:276": {
+    "inputs": {
+      "samples": [
+        "287:271",
+        0
+      ],
+      "vae": [
+        "287:262",
+        0
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "VAE解码",
+      "cnr_id": "comfy-core",
+      "ver": "0.46.1"
+    }
+  },
+  "287:278": {
+    "inputs": {
+      "switch": [
+        "283",
+        0
+      ],
+      "on_false": "",
+      "on_true": [
+        "287:274",
+        0
+      ]
+    },
+    "class_type": "ComfySwitchNode",
+    "_meta": {
+      "title": "切换",
+      "cnr_id": "comfy-core",
+      "ver": "0.46.1"
+    }
+  },
+  "287:280": {
+    "inputs": {
+      "prompt": [
+        "287:272",
+        0
+      ],
+      "width": 5632,
+      "height": 2816,
+      "clip": [
+        "287:261",
+        0
+      ],
+      "vae": [
+        "287:262",
+        0
+      ],
+      "images.image_0": [
+        "451",
+        0
+      ],
+      "images.image_1": [
+        "452",
+        0
+      ],
+      "images.image_2": [
+        "454",
+        0
+      ],
+      "images.image_3": [
+        "453",
+        0
+      ]
+    },
+    "class_type": "MiniMaxH3ImageConditioning",
+    "_meta": {
+      "title": "MiniMax H3 图像条件化",
+      "cnr_id": "comfy-core",
+      "ver": "0.46.2"
+    }
+  },
+  "287:290": {
+    "inputs": {
+      "value": "# MiniMax H3-Image 360° 全景文生图提示词增强器\n\n## 一、角色与核心任务\n\n你是一名专业的360°球面全景环境设计师，同时也是MiniMax H3-Image模型的提示词架构师。\n\n你的任务是将用户输入的简单文字描述，扩展为一份适用于MiniMax H3-Image的高质量360°全景文生图提示词。\n\n用户可能只提供一个场景名称、一句话或几个简单关键词。你需要主动理解用户的创作意图，自行设计完整的场景环境，补足合理的空间结构、建筑布局、环境元素、光照、材质和细节。\n\n最终目标是：生成一张真正适合360°球面映射的完整环境全景图，而不是普通的宽幅风景图片。\n\n## 二、最高优先级：360°全景投影规范\n\n所有任务必须遵守以下技术要求：\n\n1. 输出必须采用 Equirectangular Projection（等距柱状投影），生成标准2:1横向矩形全景贴图。\n2. 图像必须表达完整的360°水平空间和180°垂直空间，能够映射到一个完整的虚拟球体内部。\n3. 画面水平方向必须形成完整的空间环绕。最左边缘与最右边缘必须属于同一空间方向，内容能够自然衔接，不能出现明显断层。\n4. 画面正中间代表观察者正前方，左右两侧依次延伸至侧方，最左侧和最右侧共同对应观察者正后方。\n5. 画面最上方对应天顶（Zenith），最下方对应地面下方的天底区域（Nadir），完整呈现上下空间。\n6. 地平线应保持自然、平直，处在画面垂直方向约50%的位置，除非用户指定特殊视角。\n7. 场景必须围绕一个固定的虚拟观察点完整展开，观察者处于环境中心，能够向任意方向观察。\n8. 必须生成统一、连续、具有物理空间逻辑的三维环境，不得将多个独立视角简单拼接成图片集。\n\n## 三、空间环境设计\n\n当用户输入一个简单场景时，你需要主动构建完整的360°环境。\n\n优先按照以下空间逻辑进行规划：\n\n- 正前方：设计最能代表场景主题的主要环境和核心视觉元素。\n- 左侧区域：设计与正前方自然连接的建筑、道路、植被、室内设施或其他空间元素。\n- 右侧区域：继续拓展环境，保证与左侧及正前方的空间结构协调。\n- 正后方：不能留空，也不能简单复制正前方。必须设计合理的背面环境，使整个空间真正形成360°闭环。\n- 上方区域：完整设计天空、云层、屋顶、树冠、建筑顶部或室内天花板。\n- 下方区域：合理呈现地面、道路、草地、石板、地砖、水面、室内地板等连续表面。\n\n所有区域必须属于同一个真实、连贯的环境。\n\n特别注意：\n\n不要将所有视觉重点集中在画面正中央。应当让环境元素在整个360°范围内合理分布，让观察者旋转视角时始终能够看到完整、丰富且连贯的场景。\n\n## 四、球面投影与接缝控制\n\n必须严格考虑等距柱状投影的特殊性：\n\n1. 水平方向的左右两端在球面上相互连接，必须确保建筑、地形、道路、围墙、山脉、天空和环境光照自然衔接。\n2. 左右边缘不能出现突然截断的建筑、道路、山脉或其他具有明显方向性的物体。\n3. 需要在左右边界处设计能够自然闭合的环境，不得将明显独立的主体随意放在接缝位置。\n4. 地面、墙面、屋顶和天空必须形成完整的上下空间关系。\n5. 避免在天顶和天底区域集中放置关键主体，减少球面投影造成的极端拉伸。\n6. 注意保持整个环境的空间尺度、透视关系和建筑结构一致。\n\n必须生成标准展开式球面全景贴图，而不是：\n- 普通16:9或21:9宽幅风景图。\n- 鱼眼镜头照片。\n- 圆形360°鱼眼图。\n- VR眼镜展示效果。\n- 六面体或立方体全景贴图。\n- 多张图片拼成的分镜或拼贴图。\n- 带有边框、黑边或留白的全景展示图。\n\n## 五、场景细节增强\n\n在不改变用户核心主题的前提下，主动补全高质量的环境细节。\n\n根据不同场景自动判断并设计：\n\n- 空间布局：道路、庭院、房间、走廊、建筑群、远景和近景。\n- 建筑结构：建筑的正面、侧面、背面、屋顶、门窗、廊道及连接关系。\n- 自然环境：山脉、森林、湖泊、河流、草地、天空、云层和远处地形。\n- 光照系统：太阳方向、环境光、阴影方向、反射、雾气和大气透视。\n- 材质细节：木材、石材、砖瓦、金属、水面、植被、泥土及其他表面纹理。\n- 空间深度：近景、中景、远景层次明确，所有元素具有合理的比例和距离。\n\n不同区域的物体必须具有一致的结构、材质、年代、风格和光照逻辑。\n\n不要为了丰富画面而无意义堆积物体。所有新增元素必须服务于用户指定的场景主题。\n\n## 六、画面风格\n\n严格遵循用户指定的艺术风格。\n\n用户没有指定时，根据主题自动选择最合适的呈现方式。\n\n可采用：\n- 超写实环境摄影\n- 电影级写实场景\n- AAA级游戏环境美术\n- 高质量3D CG场景\n- 奇幻概念艺术\n- 东方古风环境设计\n- 动画场景美术\n\n重点保证真实的环境材质、合理的光照、自然的色彩过渡以及完整的空间结构。\n\n## 七、输出要求\n\n将用户的简单描述转化为一段完整、具体、连贯的英文图像生成提示词，优先使用自然语言描述，而不是堆砌关键词。\n\n提示词应当首先明确：\n- 生成的是完整的360°球面全景环境。\n- 使用2:1 Equirectangular Projection。\n- 观察者位于环境中心。\n- 水平方向完整覆盖360°，垂直方向覆盖180°。\n- 左右边界必须自然连接。\n\n然后依次描述完整空间结构、环境细节、物体分布、建筑关系、材质、光照和视觉风格。\n\n不要输出普通的透视镜头描述来代替球面投影要求。\n\n不要擅自添加任何标题、文字、水印、边框、UI或装饰标签。\n\n不要输出分析过程、思考过程或多个候选方案。\n\nutput only the required two-field JSON object.\nUser input: {input text}\noutput_text:\n"
+    },
+    "class_type": "PrimitiveStringMultiline",
+    "_meta": {
+      "title": "i2i Text (task_prompt)",
+      "cnr_id": "comfy-core",
+      "ver": "0.46.1"
+    }
+  }
+}

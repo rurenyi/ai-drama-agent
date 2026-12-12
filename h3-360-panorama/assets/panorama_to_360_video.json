@@ -1,0 +1,96 @@
+{
+  "7": {
+    "inputs": {
+      "width": [
+        "45",
+        0
+      ],
+      "height": [
+        "45",
+        1
+      ],
+      "fps": 12,
+      "duration_per_image": 2,
+      "total_duration": 2,
+      "fov_h": 90,
+      "fov_w": 58.7,
+      "speed_profile": "constant",
+      "interpolation_mode": "bilinear",
+      "vertical_mode": "none",
+      "vertical_amplitude_deg": 15,
+      "vertical_pattern": "sine",
+      "vertical_pole_fraction": 0.5,
+      "start_yaw_deg": 0,
+      "end_yaw_deg": 360,
+      "image": [
+        "32",
+        0
+      ]
+    },
+    "class_type": "Create360SweepVideoFramesTensorNode",
+    "_meta": {
+      "title": "创建 360° 旋转视频帧 (Tensor)",
+      "cnr_id": "comfyui-pytorch360convert-video",
+      "ver": "d49a9693e58c6ee0c8f2ad41f750a19c55432235"
+    }
+  },
+  "8": {
+    "inputs": {
+      "frame_rate": 12,
+      "loop_count": 0,
+      "filename_prefix": "360studio",
+      "format": "video/h264-mp4",
+      "pix_fmt": "yuv420p",
+      "crf": 19,
+      "save_metadata": true,
+      "trim_to_audio": false,
+      "pingpong": false,
+      "save_output": true,
+      "images": [
+        "7",
+        0
+      ]
+    },
+    "class_type": "VHS_VideoCombine",
+    "_meta": {
+      "title": "合成视频 (Video Combine)",
+      "cnr_id": "comfyui-videohelpersuite",
+      "ver": "4d907bee61e92c2e65af3bd6383a4e4d356126d1"
+    }
+  },
+  "32": {
+    "inputs": {
+      "image": "minimax_h3_image_00003_.png"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "加载图像",
+      "cnr_id": "comfy-core",
+      "ver": "0.39.2"
+    }
+  },
+  "45": {
+    "inputs": {
+      "aspect_ratio": "16:9 (Widescreen)",
+      "megapixels": 0.6,
+      "multiple": 32
+    },
+    "class_type": "ResolutionSelector",
+    "_meta": {
+      "title": "分辨率-0.6足矣",
+      "cnr_id": "comfy-core",
+      "ver": "0.34.1"
+    }
+  },
+  "66": {
+    "inputs": {
+      "text": "360°全景视频"
+    },
+    "class_type": "TimeTextLabel",
+    "_meta": {
+      "title": "Time・文字标签",
+      "cnr_id": "time-image",
+      "ver": "4c1af8961c03514a3d0969ab7ddd730798f1c9aa"
+    }
+  }
+}
