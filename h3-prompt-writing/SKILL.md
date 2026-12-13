@@ -12,6 +12,7 @@ compatibility: Portable to any agent that can read local files — no external A
 2. For base text/keyframe modes, read `references/base-en.txt` and follow its final prompt structure.
 3. For full-reference mode, read `references/ref-en.txt` and follow its six-section rewrite format.
 4. Preserve the exact field names, section order, labels, and timing notation from the selected guide.
+5. When the wording itself is the weak part — abstract verbs, style adjectives, camera terms, constraints that came out as "no X" — read `references/lexicon.md` (verb banks, low-yield word replacements, camera phrasing, H3 negative-word discipline, EN/中文 craft terms).
 
 ## Base Modes
 
@@ -42,3 +43,5 @@ Read `references/ref-en.txt` for label rules, retention analysis, and complete e
 - State camera speed explicitly and keep it slow by default: "the camera slowly pushes in with eased start and stop", "the camera gently follows alongside". Avoid "rapidly", "fast dolly", "whip pan", "quickly swings" unless the shot's stated intent requires it — very fast camera movement reads as nausea, not energy, and the audience cannot read the actor's face while the frame is rushing. One shot, one main camera move.
 - Put the emotion where the lens can see it: when a beat turns on a feeling, say what the framing is (close-up on the eyes, close-up on the hand tightening on the prop) and describe the facial or hand change, instead of describing the feeling abstractly.
 - When using keyframes (I2VA / FL2VA / L2VA), clearly state how the first and/or last frame connects to the timeline.
+- Never write noun negatives. H3 has no negative semantics — "no second person", "no red umbrella" tend to produce the thing. Restate every constraint as a positive fact of the frame ("the street stays empty", "only one cup on the table, and it is steaming"). Category negatives ("no modern objects") are unresolvable and do nothing; name concrete objects and their positive state instead. Verb-level camera forbids ("does not pan") are lower risk, but a positive lock ("the camera stays locked on a tripod") is safer.
+- Keep each action's time range, but do not rely on timestamps as cut points — H3 does not honour cut times. And do not compress the duration to fit more content: squeezing the duration degrades hard cuts into drift. Give the action the time it needs and split the shot if it does not fit.
